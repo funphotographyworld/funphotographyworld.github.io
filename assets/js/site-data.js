@@ -5,20 +5,26 @@
 
 window.SITE = {
   name: "Fun Photography World",
+  photographer: "Ishola Taiwo",
+  nickname: "Funex",
   tagline: "Capture • Create • Preserve",
 
   phone: "0903 707 6305",              // how the number is shown on the site
   phoneIntl: "+2349037076305",         // same number for the "tap to call" link
   whatsapp: "2349037076305",           // digits only, country code first, no +
   email: "itaiwo707@gmail.com",
-  location: "Lagos, Nigeria",          // TODO: confirm
-  serviceArea: "Studio sessions in Lagos. Outdoor and event shoots by arrangement.",
+  location: "Ibadan, Nigeria",
+  serviceArea: "Based in Ibadan. Shoots across most states in Nigeria, especially Lagos.",
 
   // Social profiles. "name" is shown on the site; paste the profile link into "url".
   // While "url" is empty the name shows as plain text (not clickable).
   instagram: { name: "@funphotographyworld", url: "https://www.instagram.com/funphotographyworld/" }, // TODO: confirm handle
   tiktok:    { name: "Fun Photography World",    url: "" },
   facebook:  { name: "Funex Photographic World", url: "" },
+
+  // Booking form emails. Get a free key at web3forms.com using itaiwo707@gmail.com,
+  // then paste it between the quotes. While empty, the form sends via WhatsApp instead.
+  bookingFormKey: "",
 
   // Message that pre-fills when someone taps a WhatsApp button
   whatsappMessage: "Hello Fun Photography World, I'd like to ask about a photoshoot."

@@ -114,6 +114,31 @@
     }).join("");
   });
 
+  /* ---------- Services page: one row per service ---------- */
+  document.querySelectorAll('[data-render="service-rows"]').forEach((list) => {
+    list.innerHTML = SERVICES.map((s) => {
+      const n = s.samples ? photosIn(s.samples).length : 0;
+      return `
+      <li class="service-row" id="${esc(s.id)}">
+        <div class="service-row__media">
+          ${n ? `<button type="button" class="service__media" data-samples="${esc(s.samples)}" aria-label="See ${n} ${esc(s.name)} photos">
+                   <img src="${esc(s.image)}" alt="" loading="lazy" width="720" height="900"><span class="service__count">${n} photos</span>
+                 </button>`
+              : `<div class="service__media"><img src="${esc(s.image)}" alt="" loading="lazy" width="720" height="900"></div>`}
+        </div>
+        <div>
+          <h2>${esc(s.name)}</h2>
+          <p>${esc(s.text)}</p>
+          <span class="service__price">${esc(s.price)}</span>
+          <div class="row-actions">
+            <a class="btn btn--ink" href="booking.html?service=${encodeURIComponent(s.id)}">${s.samples ? "Book this session" : "Ask about prints"}</a>
+            ${n ? `<button type="button" class="link-btn" data-samples="${esc(s.samples)}">See ${n} samples<span class="visually-hidden"> of ${esc(s.name)}</span></button>` : ""}
+          </div>
+        </div>
+      </li>`;
+    }).join("");
+  });
+
   /* ---------- Reviews ---------- */
   const reviewBox = document.querySelector('[data-render="reviews"]');
   if (reviewBox && TESTIMONIALS.length) {
