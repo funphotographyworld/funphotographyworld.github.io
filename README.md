@@ -8,7 +8,7 @@ A static website (plain HTML, CSS and JavaScript). No build step: upload the fol
 index.html                 Home page (done)
 portfolio.html             Portfolio: 5 category galleries (done)
 services.html              Services, how booking works (done)
-about.html                 About Funex (done; her story is a placeholder)
+about.html                 About Funex: her story and journey timeline (done)
 booking.html               Booking request form, sends to her WhatsApp (done)
 reviews.html               Client reviews + "Rate your shoot" form (done)
 contact.html               Contact details (done)
