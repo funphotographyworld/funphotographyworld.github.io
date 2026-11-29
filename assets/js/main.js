@@ -16,6 +16,17 @@
     close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>'
   };
 
+  const waIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 20.4l1.2-4A8.5 8.5 0 1 1 8 19.3z"/><path d="M9.1 8.3c.2-.4.5-.6.8-.6h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.2-.1.4 0 .5.6 1.1 1.5 2 2.6 2.6.2.1.4.1.5 0l.6-.5c.2-.1.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.5.8-.6.4-1.4.6-2.2.4-2.6-.7-4.8-2.9-5.5-5.5-.2-.8 0-1.6.4-2.2z" fill="currentColor" stroke="none"/></svg>';
+  const starPath = "M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z";
+  const starSvg = (on) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${starPath}" fill="${on ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>`;
+  const stars = (n) => `<span class="stars" role="img" aria-label="Rated ${n} out of 5">${[1, 2, 3, 4, 5].map((i) => starSvg(i <= Math.round(n))).join("")}</span>`;
+
+  /* Reviews: only real ones (approved and added to site-data.js) are shown */
+  const REVIEWS = TESTIMONIALS.filter((t) => !t.placeholder && t.quote);
+  const average = REVIEWS.length
+    ? Math.round((REVIEWS.reduce((sum, r) => sum + (+r.rating || 5), 0) / REVIEWS.length) * 10) / 10
+    : 0;
+
   /* ---------- Contact details everywhere ---------- */
   const waLink = (msg) =>
     `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(msg || SITE.whatsappMessage || "")}`;
@@ -139,26 +150,45 @@
     }).join("");
   });
 
-  /* ---------- Reviews ---------- */
+  /* ---------- Home page reviews ---------- */
   const reviewBox = document.querySelector('[data-render="reviews"]');
-  if (reviewBox && TESTIMONIALS.length) {
-    let i = 0;
-    const fig = reviewBox.querySelector(".review");
-    const count = reviewBox.querySelector(".reviews__count");
-    const show = () => {
-      const t = TESTIMONIALS[i];
-      fig.innerHTML = `
-        <blockquote>${esc(t.quote)}</blockquote>
-        <figcaption><strong>${esc(t.name)}</strong>, ${esc(t.occasion)}</figcaption>
-        ${t.placeholder ? '<span class="review__note">Placeholder: add a real client review in site-data.js</span>' : ""}`;
-      count.textContent = `${i + 1} of ${TESTIMONIALS.length}`;
-    };
-    reviewBox.querySelector("[data-prev]").addEventListener("click", () => { i = (i - 1 + TESTIMONIALS.length) % TESTIMONIALS.length; show(); });
-    reviewBox.querySelector("[data-next]").addEventListener("click", () => { i = (i + 1) % TESTIMONIALS.length; show(); });
-    if (TESTIMONIALS.length < 2) reviewBox.querySelector(".reviews__controls").hidden = true;
-    show();
-  } else if (reviewBox) {
-    reviewBox.closest("section").hidden = true;
+  if (reviewBox) {
+    const body = reviewBox.querySelector("[data-review-body]");
+    const sum = reviewBox.querySelector("[data-review-summary]");
+    if (!REVIEWS.length) {
+      sum.textContent = "";
+      reviewBox.querySelector("[data-review-all]").hidden = true;
+      body.innerHTML = `
+        <div class="reviews__empty">
+          <p class="lead">Had a shoot with Funex? Your review helps the next client decide.</p>
+          <a class="btn btn--ink" href="reviews.html#rate">Rate your shoot</a>
+        </div>`;
+    } else {
+      sum.innerHTML = `${stars(average)} <span>Rated ${average} out of 5 from ${REVIEWS.length} review${REVIEWS.length > 1 ? "s" : ""}</span>`;
+      body.innerHTML = `
+        <figure class="review" aria-live="polite"></figure>
+        <div class="reviews__controls">
+          <button class="round-btn" type="button" data-prev aria-label="Previous review">${icon.arrowL}</button>
+          <button class="round-btn" type="button" data-next aria-label="Next review">${icon.arrowR}</button>
+          <span class="reviews__count"></span>
+          <a class="text-link" href="reviews.html#rate" style="margin-left:auto">Leave a review</a>
+        </div>`;
+      let i = 0;
+      const fig = body.querySelector(".review");
+      const count = body.querySelector(".reviews__count");
+      const show = () => {
+        const t = REVIEWS[i];
+        fig.innerHTML = `
+          ${stars(+t.rating || 5)}
+          <blockquote>${esc(t.quote)}</blockquote>
+          <figcaption><strong>${esc(t.name)}</strong>${t.occasion ? `, ${esc(t.occasion)}` : ""}</figcaption>`;
+        count.textContent = `${i + 1} of ${REVIEWS.length}`;
+      };
+      body.querySelector("[data-prev]").addEventListener("click", () => { i = (i - 1 + REVIEWS.length) % REVIEWS.length; show(); });
+      body.querySelector("[data-next]").addEventListener("click", () => { i = (i + 1) % REVIEWS.length; show(); });
+      if (REVIEWS.length < 2) body.querySelectorAll(".round-btn, .reviews__count").forEach((el) => { el.hidden = true; });
+      show();
+    }
   }
 
   /* ---------- Lightbox for any [data-lightbox] gallery ---------- */
@@ -251,5 +281,5 @@
     touchX = null;
   });
 
-  window.FPW = { esc, waLink, open };
+  window.FPW = { esc, waLink, open, waIcon, stars, starSvg, REVIEWS, average };
 }

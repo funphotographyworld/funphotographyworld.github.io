@@ -18,13 +18,9 @@ window.SITE = {
 
   // Social profiles. "name" is shown on the site; paste the profile link into "url".
   // While "url" is empty the name shows as plain text (not clickable).
-  instagram: { name: "@funphotographyworld", url: "https://www.instagram.com/funphotographyworld/" }, // TODO: confirm handle
-  tiktok:    { name: "Fun Photography World",    url: "" },
-  facebook:  { name: "Funex Photographic World", url: "" },
-
-  // Booking form emails. Get a free key at web3forms.com using itaiwo707@gmail.com,
-  // then paste it between the quotes. While empty, the form sends via WhatsApp instead.
-  bookingFormKey: "",
+  instagram: { name: "@fun_photography_world",  url: "https://www.instagram.com/fun_photography_world/" },
+  tiktok:    { name: "@fun_photography_world1", url: "https://www.tiktok.com/@fun_photography_world1" },
+  facebook:  { name: "Funex Photographic World", url: "https://www.facebook.com/share/1cY8NzZstA/" },
 
   // Message that pre-fills when someone taps a WhatsApp button
   whatsappMessage: "Hello Fun Photography World, I'd like to ask about a photoshoot."
@@ -84,27 +80,20 @@ window.SERVICES = [
   }
 ];
 
-/* Client reviews. Replace the placeholders with real reviews (with the client's
-   permission), then delete the line  placeholder: true  from each one. */
+/* Client reviews shown on the site. Clients send reviews through the Reviews page
+   (they arrive on WhatsApp). Add the ones she approves here, newest first:
+
+  {
+    rating: 5,                         // 1 to 5 stars
+    quote: "What the client wrote.",
+    name: "Client's name",
+    occasion: "Half-birthday shoot",   // optional
+    date: "2026-11"                    // optional, year-month
+  },
+
+   The average rating is worked out automatically. While the list is empty,
+   the site invites visitors to leave the first review. */
 window.TESTIMONIALS = [
-  {
-    quote: "A real client's review goes here: two or three sentences about how the shoot felt and what they thought of the photos.",
-    name: "Client name",
-    occasion: "Half-birthday shoot",
-    placeholder: true
-  },
-  {
-    quote: "A second review, ideally from a different kind of shoot, so visitors see the range of her work.",
-    name: "Client name",
-    occasion: "Call to bar portraits",
-    placeholder: true
-  },
-  {
-    quote: "A third review. Short is fine. Reviews from her Instagram comments or WhatsApp chats work well, with permission.",
-    name: "Client name",
-    occasion: "Wedding portraits",
-    placeholder: true
-  }
 ];
 
 /* Portfolio categories (photos themselves live in portfolio-data.js).
